@@ -1,3 +1,5 @@
+> **Histórico.** Este documento es de antes de la arquitectura y puede contradecirla. Manda `docs/arquitectura/README.md`.
+
 # Plan de la presentación de propuesta — ¿Quién canta?
 
 Objetivo de la presentación: que la profesora apruebe la idea. Tono: técnico pero fácil de leer. Duración sugerida: 10 min, unas 15 diapositivas.

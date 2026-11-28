@@ -18,7 +18,7 @@ Convierte cada ventana en un vector de números: la "huella" del canto. Dos opci
 - **Sale:** matriz N × D para cada método.
 
 ## Cómo
-- **BirdNET:** `birdnetlib` o `birdnet` (verificar en Fase 0 cuál da embeddings por ventana). Si no instala en Windows → Google Colab. Si tampoco → Perch v2.
+- **BirdNET:** paquete `birdnet` 1.6.0, `birdnet.load("acoustic", "2.4", "tf", library="litert")` (resuelto en Fase 0, funciona en Windows). Plan B si fallara: Google Colab, luego Perch v2.
 - **MFCC:** `librosa.feature.mfcc`, promedio y desviación por coeficiente, como en la práctica.
 - Normalizar cada vector (norma L2) para que el coseno funcione bien.
 
@@ -32,5 +32,5 @@ Convierte cada ventana en un vector de números: la "huella" del canto. Dos opci
 - BirdNET tiene licencia CC BY-NC-SA: bien para uso escolar, hay que citarlo.
 
 ## Pendientes
-- [ ] Probar BirdNET con 10 audios (Fase 0).
-- [ ] Anotar el tamaño D del vector de BirdNET.
+- [x] Probar BirdNET (Fase 0): resuelto.
+- [x] Tamaño D del vector de BirdNET: **1024** (ver README, Fase 0).

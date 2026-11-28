@@ -1,6 +1,6 @@
 # ¿Quién canta? — Arquitectura
 
-Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2.md`). Aquí se define qué piezas hay, qué recibe y entrega cada una, y qué queremos lograr. Cada módulo tiene su propio documento en esta carpeta, que se va llenando conforme avanzamos.
+Documento guía del proyecto. Integra la propuesta v2; la propuesta entregada está en `docs/Propuesta de proyecto final.pdf`. Aquí se define qué piezas hay, qué recibe y entrega cada una, y qué queremos lograr. Cada módulo tiene su propio documento en esta carpeta, que se va llenando conforme avanzamos.
 
 Última actualización: 28 nov 2026.
 
@@ -34,13 +34,13 @@ Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2
           ┌────────┴─────────┐
           ▼                  ▼
  ┌────────────────┐  ┌────────────────┐
- │ 04 kNN + votos │  │ 05 Clasificador│
+ │ 04 kNN + votos │  │ 05 Clasificador│  segunda opinión: solo la bandera "coinciden"
  └───────┬────────┘  └───────┬────────┘
          └────────┬──────────┘
                   ▼
          ┌──────────────────┐
-         │ 06 Fusión y      │  ¿es ave? → especie + %   ·   no → "se parece a: perro"
-         │    rechazo       │
+         │ 06 Rechazo (+    │  ¿es ave? → especie y % del kNN + coinciden
+         │ fusión: solo E2) │  no → "se parece a: perro"
          └────────┬─────────┘
           ┌───────┴────────┐
           ▼                ▼
@@ -63,11 +63,11 @@ Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2
 | 01 | [Datos](01-datos.md) | A cantos · B fotos y ESC-50 | APIs y ESC-50 | Archivos + `metadatos.csv` | — |
 | 02 | [Preprocesamiento](02-preprocesamiento.md) | A | Audio | Ventanas de 3 s con sonido + separación en colección / validación / prueba | — |
 | 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET y MFCC) | E1 |
-| 04 | [Recuperación kNN](04-recuperacion-knn.md) | A | Vector de consulta | Vecinos + votos por especie | E1, E2 |
-| 05 | [Clasificador](05-clasificador.md) | B | Vectores | Probabilidad por especie | E2 |
-| 06 | [Fusión y rechazo](06-fusion-y-rechazo.md) | B fusión · A umbral | Votos + probabilidades | Especie, %, ¿es ave? | E2, E4 |
+| 04 | [Recuperación kNN](04-recuperacion-knn.md) | A | Vectores de las ventanas | Vecinos + puntuación por especie (decide la especie) | E1, E2 |
+| 05 | [Clasificador](05-clasificador.md) | B | Vectores | Probabilidad por especie (segunda opinión) | E2 |
+| 06 | [Fusión y rechazo](06-fusion-y-rechazo.md) | B fusión (solo E2) · A umbral | Puntuación kNN + probabilidades + similitud máxima | Especie kNN, %, `es_ave`, `coinciden` (la fusión solo va a E2/reporte) | E2, E4 |
 | 07 | [Rocchio](07-rocchio.md) | A | Consulta + marcas del usuario | Consulta nueva | E5 |
-| 08 | [Fotos](08-fotos.md) | B | Puntuación por especie | Galería de fotos | E3 |
+| 08 | [Fotos](08-fotos.md) | B | Puntuación del kNN (después del rechazo) | Galería de fotos | E3 |
 | 09 | [Página](09-pagina.md) | B | Audio del usuario | Resultado en pantalla | — |
 | 10 | [Evaluación](10-evaluacion.md) | Juntos | Conjunto de prueba | Tablas y gráficas | E1–E6 |
 
@@ -94,7 +94,7 @@ embedding(ventana) -> np.ndarray                             # 03
 buscar(q, k) -> list[tuple[id_ventana, similitud]]           # 04
 votar(vecinos) -> dict[especie, float]                       # 04
 clasificar(vectores) -> dict[especie, float]                 # 05
-fusionar(votos, probs, w) -> dict[especie, float]            # 06
+fusionar(votos, probs, w) -> dict[especie, float]            # 06 (solo experimento E2)
 es_ave(similitud_max, umbral) -> bool                        # 06
 rocchio(q, relevantes, no_relevantes, a, b, g) -> np.ndarray # 07
 fotos_para(puntuaciones, n) -> list[foto]                    # 08
@@ -131,7 +131,7 @@ docs/arquitectura/
 
 ## 7. Fuera del proyecto
 
-Subir una foto y fusionarla con el audio · el par tirano cuír contra tirano tropical · color + HOG contra CLIP · CNN desde cero · búsqueda audio → imagen con ImageBind · alerta de motosierra y línea de tiempo · app móvil.
+Hugging Face (la demo es Gradio local en la laptop + video de respaldo) · fusión kNN + clasificador en la página (queda como experimento E2) · subir una foto y fusionarla con el audio · el par tirano cuír contra tirano tropical · color + HOG contra CLIP · CNN desde cero · búsqueda audio → imagen con ImageBind · alerta de motosierra y línea de tiempo · app móvil.
 
 ## 8. Cómo preparar tu computadora
 
@@ -189,3 +189,26 @@ Resultados del 28 nov 2026 (`scripts/fase0_conteo.py`, `scripts/fase0_birdnet.py
 - [x] ¿Hay al menos 20 fotos CC por especie? **Sí, de sobra** (mínimo ~2,500 en México).
 - [x] ¿Hay al menos 30 grabaciones por especie? **Sí, juntando fuentes.** Las más justas solo con México: momoto 17 en xeno-canto + 64 en iNaturalist, paloma huilota 18 + 41, mosquero 28 + 48. Ver `docs/fase0-conteo.csv`.
 - [x] Confirmar con la profesora que "audio → fotos" es lo que pidió. **Sí:** la entrada es **solo el audio**. Buscar con foto queda fuera porque no da tiempo de tener todo.
+
+## 10. Las 12 especies
+
+| Nombre común | Científico |
+|---|---|
+| Zanate mayor | *Quiscalus mexicanus* |
+| Gorrión doméstico | *Passer domesticus* |
+| Paloma huilota | *Zenaida macroura* |
+| Tórtola coquita | *Columbina passerina* |
+| Luis bienteveo | *Pitangus sulphuratus* |
+| Mosquero cardenal | *Pyrocephalus obscurus* |
+| Pinzón mexicano | *Haemorhous mexicanus* |
+| Chachalaca oriental | *Ortalis vetula* |
+| Carpintero cheje | *Melanerpes aurifrons* |
+| Urraca hermosa cara blanca | *Calocitta formosa* |
+| Momoto cejiazul | *Eumomota superciliosa* |
+| Colibrí pico ancho | *Cynanthus latirostris* |
+
+## 11. Cierre del cronograma
+
+- **5 dic:** cada integrante ya grabó sus audios de celular para E6 (ver `10-evaluacion.md`).
+- **5–6 dic:** evaluación final y página Gradio local.
+- **7–8 dic (juntos):** reporte, diapositivas, ensayo y video de respaldo de la demo.

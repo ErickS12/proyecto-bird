@@ -3,11 +3,11 @@
 **Responsable:** B · **Estado:** por empezar · **Fechas:** 30 nov – 2 dic · **Experimento:** E2
 
 ## Qué hace
-Da una **segunda opinión**: una probabilidad por especie. Usa la parte final de la CNN de la práctica (`CNN/cnnmoda.py`) encima de los vectores de BirdNET.
+Da una **segunda opinión**: una probabilidad por especie. No decide la especie ni las fotos (eso lo hace el kNN, módulo 04); solo sirve para la bandera `coinciden`: si su top-1 ≠ top-1 del kNN, la página avisa "resultado dudoso, escucha la evidencia". Usa la parte final de la CNN de la práctica (`CNN/cnnmoda.py`) encima de los vectores de BirdNET.
 
 ## Qué queremos lograr
 - `clasificar(vectores)` → probabilidad por especie (suma 1).
-- Comparar tres opciones en E2:
+- Comparar en E2 (junto con la fusión del 06):
   - **A.** BirdNET directo, limitado a las 12 especies (sin entrenar).
   - **B.** Nuestra cabeza Keras sobre los vectores de BirdNET.
   - **C.** kNN + votación (módulo 04).
