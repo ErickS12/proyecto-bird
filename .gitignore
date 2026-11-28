@@ -1,0 +1,15 @@
+# Entorno de Python (cada quien crea el suyo)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Datos pesados: van en Drive, no en GitHub
+datos/audio/
+datos/fotos/
+*.wav
+*.mp3
+*.npy
+*.npz
+
+# Llaves y configuración local
+.env
