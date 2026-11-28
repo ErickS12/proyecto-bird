@@ -60,8 +60,8 @@ Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2
 
 | # | Módulo | Responsable | Entra | Sale | Experimento |
 |---|---|---|---|---|---|
-| 01 | [Datos](01-datos.md) | A cantos · B fotos y ESC-50 | APIs y ESC-50 | Archivos + `metadatos.csv` con la separación | — |
-| 02 | [Preprocesamiento](02-preprocesamiento.md) | A | Audio | Ventanas de 3 s con sonido | — |
+| 01 | [Datos](01-datos.md) | A cantos · B fotos y ESC-50 | APIs y ESC-50 | Archivos + `metadatos.csv` | — |
+| 02 | [Preprocesamiento](02-preprocesamiento.md) | A | Audio | Ventanas de 3 s con sonido + separación en colección / validación / prueba | — |
 | 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET y MFCC) | E1 |
 | 04 | [Recuperación kNN](04-recuperacion-knn.md) | A | Vector de consulta | Vecinos + votos por especie | E1, E2 |
 | 05 | [Clasificador](05-clasificador.md) | B | Vectores | Probabilidad por especie | E2 |
@@ -77,8 +77,8 @@ Acordar estos formatos evita que el código de A y el de B choquen.
 
 | Archivo | Lo crea | Contenido |
 |---|---|---|
-| `datos/metadatos.csv` | 01 | `id_grabacion, especie, fuente, autor, licencia, url, pais, particion` |
-| `datos/ventanas.csv` | 02 | `id_ventana, id_grabacion, inicio_s, rms, especie, particion` |
+| `datos/metadatos.csv` | 01 (la columna `particion` la llena el 02) | `id_grabacion, especie, cientifico, fuente, calidad, duracion_s, pais, lugar, autor, licencia, url, otras_especies, archivo, particion` |
+| `datos/ventanas.csv` | 02 | `id_ventana, id_grabacion, especie, inicio_s, rms_db, rel_db, conf_birdnet, con_sonido, particion` |
 | `datos/emb_birdnet.npy` | 03 | Matriz N × D; la fila *i* es la ventana *i* de `ventanas.csv` |
 | `datos/emb_mfcc.npy` | 03 | Igual, con MFCC |
 | `modelos/clasificador.keras` | 05 | La cabeza densa entrenada |
