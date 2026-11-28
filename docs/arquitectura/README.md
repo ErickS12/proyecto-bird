@@ -133,7 +133,49 @@ docs/arquitectura/
 
 Subir una foto y fusionarla con el audio · el par tirano cuír contra tirano tropical · color + HOG contra CLIP · CNN desde cero · búsqueda audio → imagen con ImageBind · alerta de motosierra y línea de tiempo · app móvil.
 
-## 8. Fase 0: ¿es viable el proyecto?
+## 8. Cómo preparar tu computadora
+
+Lo que **no** está en GitHub (es pesado o es privado) y cada quien crea en su máquina: el entorno `.venv`, la llave de xeno-canto (`.env`) y los audios.
+
+**1. Traer lo último del repo**
+
+```powershell
+cd proyecto-bird
+git pull
+```
+
+**2. Crear el entorno e instalar las librerías** (una sola vez; ocupa ~870 MB)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install birdnet librosa scikit-learn matplotlib ipykernel
+```
+
+Necesita Python 3.11 o más nuevo. La primera vez que se usa BirdNET descarga su modelo (~77 MB) desde Zenodo; si tu internet está lento, puede tardar o fallar, y basta con volver a intentar.
+
+**3. Poner tu llave de xeno-canto**
+
+1. Crea una cuenta en xeno-canto.org y verifica tu correo.
+2. En xeno-canto.org/account copia tu **API key**.
+3. Guárdala en el archivo `.env` (te la pide sin mostrarla; **no la compartas ni la subas**):
+
+```powershell
+Set-Content -Path ".env" -Value ("XC_KEY=" + (Read-Host "Pega tu llave de xeno-canto")) -Encoding utf8
+```
+
+**4. Bajar los 5 cantos de prueba**
+
+```powershell
+.venv\Scripts\python scripts/fase0_bajar_aves.py
+```
+
+**5. Abrir el notebook**
+
+Abre la carpeta `proyecto-bird` en VS Code, entra a `notebooks/fase0_birdnet.ipynb`, en **Select Kernel** elige `.venv` y dale **Run All**.
+
+> En scripts que usan BirdNET hay que poner el código dentro de `if __name__ == "__main__":`, porque la librería abre varios procesos y en Windows truena sin eso. En los notebooks no hace falta.
+
+## 9. Fase 0: ¿es viable el proyecto?
 
 **Propósito:** antes de construir los módulos, comprobar que el proyecto **se puede hacer**. Si algo fundamental fallara (no hay datos, BirdNET no corre o no conoce nuestras especies), era mejor saberlo al principio y cambiar el plan. Esta fase no construye ningún módulo; junta la evidencia que **justifica** seguir adelante.
 
