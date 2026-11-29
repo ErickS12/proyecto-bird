@@ -1,6 +1,6 @@
 # 08 · Fotos (audio → imágenes)
 
-**Responsable:** B · **Estado:** por empezar · **Fechas:** 27–29 nov (descarga) · 3–4 dic (lógica) · **Experimento:** E3
+**Responsable:** B · **Estado:** fotos descargadas ✅ (28 nov 2026) · lógica `src/fotos.py` y prueba `tests/test_fotos.py` hechas · **Fechas:** 27–29 nov (descarga) · 3–4 dic (lógica) · **Experimento:** E3
 
 ## Qué hace
 Con la puntuación por especie del módulo 06, arma la galería: más fotos de la especie más probable.
@@ -17,6 +17,7 @@ Con la puntuación por especie del módulo 06, arma la galería: más fotos de l
 
 ## Cómo
 - Repartir las n fotos en proporción a la puntuación (redondeando).
+- Solo reciben fotos las especies con ≥15% (`minimo`); las demás se muestran como texto con su %.
 - Dentro de cada especie, en el orden de iNaturalist (las más votadas primero).
 - **Extra si sobra tiempo:** ordenar con CLIP para mostrar primero la foto "más típica".
 
@@ -30,4 +31,4 @@ Con la puntuación por especie del módulo 06, arma la galería: más fotos de l
 - Las fotos son de cualquier parte de México, no del lugar del usuario.
 
 ## Pendientes
-- [ ] Contar fotos CC por especie (Fase 0).
+- [x] Contar fotos CC por especie (Fase 0). **Hecho:** de sobra; se bajaron 30 por especie (`scripts/fase1_bajar_fotos.py`), 360 en total, orden `order_by=votes`.

@@ -82,7 +82,7 @@ Acordar estos formatos evita que el código de A y el de B choquen.
 | `datos/emb_birdnet.npy` | 03 | Matriz N × D; la fila *i* es la ventana *i* de `ventanas.csv` |
 | `datos/emb_mfcc.npy` | 03 | Igual, con MFCC |
 | `modelos/clasificador.keras` | 05 | La cabeza densa entrenada |
-| `datos/fotos.csv` | 08 | `especie, archivo, autor, licencia, url` |
+| `datos/fotos.csv` | 01 | `id_foto, especie, cientifico, orden, autor, licencia, url_foto, url_observacion, archivo` |
 
 `particion` vale `coleccion`, `validacion` o `prueba` (60/20/20) y se asigna **por grabación**, nunca por ventana.
 
