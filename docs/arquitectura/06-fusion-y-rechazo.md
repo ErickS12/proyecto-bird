@@ -1,6 +1,6 @@
 # 06 · Fusión y rechazo "no es un ave"
 
-**Responsable:** B (fusión) · A (umbral de rechazo) · **Estado:** por empezar · **Fechas:** 3–4 dic · **Experimentos:** E2, E4
+**Responsable:** B (fusión) · A (umbral de rechazo) · **Estado:** código ✅ (28 nov 2026): `src/fusion.py` (`es_ave`, `fusionar`, `resultado`, `elegir_w`, `elegir_umbral`), `tests/test_fusion.py` · falta elegir `w` y umbral con validación real y el rechazo por vecino ESC-50 · **Fechas:** 3–4 dic · **Experimentos:** E2, E4
 
 ## Qué hace
 1. **Rechazo:** decide si el audio es un ave. Si no, dice a qué ruido se parece ("perro").
@@ -32,5 +32,5 @@
 - Si kNN y clasificador se equivocan juntos (mismos vectores), la fusión mejora poco. También es un resultado válido.
 
 ## Pendientes
-- [ ] ¿Qué clases no-ave trae BirdNET?
+- [x] ¿Qué clases no-ave trae BirdNET? **11:** Dog, Engine, Environmental, Fireworks, Gun, Human non-vocal, Human vocal, Human whistle, Noise, Power tools, Siren (ver README, Fase 0).
 - [ ] Elegir umbral y `w`.

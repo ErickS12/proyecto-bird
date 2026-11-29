@@ -1,6 +1,6 @@
 # 05 · Clasificador (transfer learning)
 
-**Responsable:** B · **Estado:** por empezar · **Fechas:** 30 nov – 2 dic · **Experimento:** E2
+**Responsable:** B · **Estado:** código ✅ (28 nov 2026): `src/clasificador.py`, `scripts/fase2_entrenar_clasificador.py`, `tests/test_clasificador.py` · falta entrenar con `emb_birdnet.npy` real · **Fechas:** 30 nov – 2 dic · **Experimento:** E2
 
 ## Qué hace
 Da una **segunda opinión**: una probabilidad por especie. Usa la parte final de la CNN de la práctica (`CNN/cnnmoda.py`) encima de los vectores de BirdNET.
@@ -36,5 +36,5 @@ A partir de `cnnmoda.py`:
 - Usa los mismos vectores que el kNN, así que la segunda opinión no es del todo independiente.
 
 ## Pendientes
-- [ ] Confirmar que BirdNET incluye las 12 especies (para la opción A).
+- [x] Confirmar que BirdNET incluye las 12 especies (para la opción A). **Sí, las 12** (ver README, Fase 0).
 - [ ] Elegir número de épocas en validación.
