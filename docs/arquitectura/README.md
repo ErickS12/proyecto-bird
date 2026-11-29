@@ -96,7 +96,7 @@ votar(especies, cosenos) -> pd.Series[especie, 0..1]        # 04
 clasificar(vectores) -> dict[especie, float]                 # 05
 fusionar(votos, probs, w) -> dict[especie, float]            # 06
 es_ave(similitud_max, umbral) -> bool                        # 06
-rocchio(q, relevantes, no_relevantes, a, b, g) -> np.ndarray # 07
+rocchio(q, relevantes, no_relevantes, a, b, g) -> np.ndarray # 07 (src/rocchio.py)
 fotos_para(puntuaciones, n) -> list[foto]                    # 08
 ```
 
