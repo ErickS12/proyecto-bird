@@ -89,10 +89,10 @@ Acordar estos formatos evita que el código de A y el de B choquen.
 Funciones que cada módulo expone (nombres sugeridos):
 
 ```python
-ventanas(audio, sr) -> list[np.ndarray]                      # 02
-embedding(ventana) -> np.ndarray                             # 03
-buscar(q, k) -> list[tuple[id_ventana, similitud]]           # 04
-votar(vecinos) -> dict[especie, float]                       # 04
+ventanas_con_sonido(y) -> list[(inicio_s, ventana)]           # 02 (src/preproceso.py)
+vectores_birdnet(modelo, ventanas) -> np.ndarray (n, 1024)   # 03 (src/embeddings.py)
+buscar(Q, X, k=5) -> (indices, cosenos)                      # 04 (src/knn.py)
+votar(especies, cosenos) -> pd.Series[especie, 0..1]        # 04
 clasificar(vectores) -> dict[especie, float]                 # 05
 fusionar(votos, probs, w) -> dict[especie, float]            # 06
 es_ave(similitud_max, umbral) -> bool                        # 06
