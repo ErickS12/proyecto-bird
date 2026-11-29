@@ -62,7 +62,7 @@ Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2
 |---|---|---|---|---|---|
 | 01 | [Datos](01-datos.md) | A cantos · B fotos y ESC-50 | APIs y ESC-50 | Archivos + `metadatos.csv` | — |
 | 02 | [Preprocesamiento](02-preprocesamiento.md) | A | Audio | Ventanas de 3 s con sonido + separación en colección / validación / prueba | — |
-| 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET y MFCC) | E1 |
+| 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET 1024 y MFCC 26) | E1 |
 | 04 | [Recuperación kNN](04-recuperacion-knn.md) | A | Vector de consulta | Vecinos + votos por especie | E1, E2 |
 | 05 | [Clasificador](05-clasificador.md) | B | Vectores | Probabilidad por especie | E2 |
 | 06 | [Fusión y rechazo](06-fusion-y-rechazo.md) | B fusión · A umbral | Votos + probabilidades | Especie, %, ¿es ave? | E2, E4 |
