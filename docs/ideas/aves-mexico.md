@@ -1,5 +1,3 @@
-> **Histórico.** Este documento es de antes de la arquitectura y puede contradecirla. Manda `docs/arquitectura/README.md`.
-
 # ¿Quién canta? — Recuperación de aves mexicanas por su canto y su imagen
 
 ## Problema (How Might We)

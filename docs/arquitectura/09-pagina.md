@@ -7,7 +7,7 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 
 ## Qué queremos lograr
 - `gr.Audio` para subir o grabar.
-- Resultado: especie y % del kNN, y la bandera "kNN y clasificador coinciden / no coinciden" (la fusión no va en la página).
+- Resultado: especie, % de confianza, "kNN y clasificador coinciden / no coinciden".
 - `gr.Gallery` con las fotos (módulo 08) y sus créditos.
 - Lista de cantos de evidencia para escuchar, con autor.
 - Si no es un ave: "se parece a: perro".
@@ -18,14 +18,16 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 ## Cómo
 - `app.py` solo llama a las funciones de `src/`; nada de lógica nueva aquí.
 - Cargar los índices y el modelo **una vez** al iniciar, no en cada consulta.
-- Demo: Gradio corriendo local en la laptop + video grabado de respaldo. Hugging Face queda fuera.
+- Publicar en Hugging Face Spaces (gratis).
 
 ## Decisiones
 - Gradio porque ya trae componentes de audio y galería.
 
 ## Limitaciones
+- En el plan gratis de Hugging Face no hay GPU y TensorFlow pesa; la primera consulta puede tardar.
 - Grabar desde el navegador del celular pide permiso del micrófono y depende del navegador.
-- **Plan B:** si falla la laptop, el video grabado.
+- **Plan B:** demo local + video grabado. Hugging Face es lo segundo que se recorta.
 
 ## Pendientes
+- [ ] Probar que BirdNET corre dentro del Space.
 - [ ] Grabar el video de respaldo.

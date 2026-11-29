@@ -10,7 +10,7 @@ Mide si el sistema funciona, con las métricas de los Labs 6–7 y siempre sobre
 | # | Pregunta | Métrica | Módulos |
 |---|---|---|---|
 | E1 | ¿BirdNET recupera mejor que MFCC? | P@5, mAP, curvas PR | 03, 04 |
-| E2 | ¿Qué decide mejor: kNN, BirdNET directo, clasificador o fusión? (la página usa kNN; la fusión es solo para el reporte) | Exactitud, matriz de confusión, % de desacuerdo | 04, 05, 06 |
+| E2 | ¿Qué decide mejor: kNN, BirdNET directo, clasificador o fusión? | Exactitud, matriz de confusión, % de desacuerdo | 04, 05, 06 |
 | E3 | ¿Las fotos son de la especie correcta? | P@5, mAP | 08 |
 | E4 | ¿Confunde ruidos con aves? Umbral kNN contra clases no-ave de BirdNET | Falsos positivos | 06 |
 | E5 | ¿Una ronda de Rocchio mejora? (simulado) | P@5 y mAP antes y después | 07 |
@@ -23,8 +23,7 @@ Mide si el sistema funciona, con las métricas de los Labs 6–7 y siempre sobre
 ## Cómo
 - Reutilizar el código de los Labs 6–7: `average_precision_score`, `confusion_matrix`.
 - Una consulta = una grabación de prueba. Relevante = misma especie.
-- E2: comparar en validación (y luego en prueba, una vez) BirdNET directo, clasificador, kNN y fusión w·kNN+(1−w)·clf.
-- E6: cada integrante (A y B) graba al menos 5 audios con su celular antes del 5 dic (se vale grabar una bocina con un canto si no hay aves); total ≥ 10. Van en `datos/prueba_campo/` con `datos/prueba_campo/prueba_campo.csv`, columnas `archivo, especie_esperada, quien, fecha, dispositivo, lugar`. Ya hay uno: el mosquero cardenal del 22 nov.
+- E6: grabar nosotros al menos 10 audios con el celular. Ya hay uno: el mosquero cardenal del 22 nov.
 
 ## Reglas para no hacer trampa
 - `w`, el umbral, k, las épocas y los valores de Rocchio se eligen en **validación**.
@@ -38,4 +37,4 @@ Mide si el sistema funciona, con las métricas de los Labs 6–7 y siempre sobre
 - E5 simulado es el mejor caso posible.
 
 ## Recortes si falta tiempo
-Rocchio en la página (queda en el reporte) → MFCC (solo BirdNET). Hugging Face ya está fuera: la demo es local + video.
+Rocchio en la página (queda en el reporte) → Hugging Face (demo local) → MFCC (solo BirdNET).

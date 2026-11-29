@@ -16,7 +16,7 @@ Reúne todo lo que usan los demás módulos: cantos de las 12 especies, sonidos 
 **Listo cuando:** cualquiera de los dos puede correr los scripts de descarga y obtener los mismos archivos.
 
 ## Entradas y salidas
-- **Entra:** API de xeno-canto, API de iNaturalist (observaciones con sonido y fotos), ESC-50 (ya lo tenemos de la práctica).
+- **Entra:** API de xeno-canto, iNatSounds, API de iNaturalist, ESC-50 (ya lo tenemos de la práctica).
 - **Sale:** `datos/audio/`, `datos/fotos/`, `datos/metadatos.csv`, `datos/fotos.csv`.
 
 ## Cómo
@@ -43,6 +43,6 @@ Reúne todo lo que usan los demás módulos: cantos de las 12 especies, sonidos 
 - Ojo con el nombre: el mosquero cardenal de México ahora es ***Pyrocephalus obscurus***. *P. rubinus* es la especie de Sudamérica. Buscar con el nombre correcto o se descargan aves equivocadas.
 
 ## Pendientes
-- [x] ¿La API de xeno-canto pide llave? Sí (ver README, Fase 0).
-- [x] Conteo por especie → lista final (README §10).
+- [ ] ¿La API de xeno-canto pide llave?
+- [ ] Conteo por especie → lista final.
 - [ ] Decidir dónde guardamos los audios (no subirlos a GitHub; Drive compartido).
