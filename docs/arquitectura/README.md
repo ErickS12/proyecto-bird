@@ -78,6 +78,7 @@ Acordar estos formatos evita que el código de A y el de B choquen.
 | Archivo | Lo crea | Contenido |
 |---|---|---|
 | `datos/metadatos.csv` | 01 (la columna `particion` la llena el 02) | `id_grabacion, especie, cientifico, fuente, calidad, duracion_s, pais, lugar, autor, licencia, url, otras_especies, archivo, particion` |
+| `datos/esc50.csv` | 01 | `archivo, categoria, fold, esc10, src_file, take` (`archivo` = ruta relativa con `/`, ej. `datos/esc50/audio/1-100032-A-0.wav`) |
 | `datos/ventanas.csv` | 02 | `id_ventana, id_grabacion, especie, inicio_s, rms_db, rel_db, conf_birdnet, con_sonido, particion` |
 | `datos/emb_birdnet.npy` | 03 | Matriz N × D; la fila *i* es la ventana *i* de `ventanas.csv` |
 | `datos/emb_mfcc.npy` | 03 | Igual, con MFCC |

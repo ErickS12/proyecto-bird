@@ -1,6 +1,6 @@
 # 01 · Datos
 
-**Responsable:** A (cantos) · B (fotos y ESC-50) · **Estado:** cantos ✅ (28 nov 2026) · fotos y ESC-50 pendientes · **Fechas:** 27–29 nov
+**Responsable:** A (cantos) · B (fotos y ESC-50) · **Estado:** cantos ✅ (28 nov 2026) · ESC-50 ✅ (28 nov 2026) · fotos pendientes · **Fechas:** 27–29 nov
 
 **Notebook:** `notebooks/01_datos.ipynb` (cuántas hay, fuentes, calidad, duración, cómo suena cada especie, aves de fondo y créditos).
 
@@ -16,7 +16,7 @@ Reúne todo lo que usan los demás módulos: cantos de las 12 especies, sonidos 
 **Listo cuando:** cualquiera de los dos puede correr los scripts de descarga y obtener los mismos archivos.
 
 ## Entradas y salidas
-- **Entra:** API de xeno-canto, iNatSounds, API de iNaturalist, ESC-50 (ya lo tenemos de la práctica).
+- **Entra:** API de xeno-canto, iNatSounds, API de iNaturalist, ESC-50 (la copia de la práctica solo tenía 40 audios de 5 clases, por eso se bajó el completo).
 - **Sale:** `datos/audio/`, `datos/fotos/`, `datos/metadatos.csv`, `datos/fotos.csv`.
 
 ## Cómo
@@ -31,6 +31,7 @@ Reúne todo lo que usan los demás módulos: cantos de las 12 especies, sonidos 
 - **Duración de 3 a 60 s** (hasta 120 s solo para completar) para que la descarga no pese de más.
 - **Excepción del momoto cejiazul:** en México solo hubo 27 grabaciones usables, así que se completó con xeno-canto de **Honduras (8) y Guatemala (3)**. Es la misma población (sur de México y Centroamérica), así que no debería cambiar el "dialecto". Está en `PAISES_EXTRA` del script.
 - **Resultado (28 nov 2026):** 475 grabaciones, ~3.4 horas, ~710 MB. 9 especies con 40; paloma huilota y momoto con 38 y mosquero cardenal con 39 (no había más usables; la diferencia es mínima). Por calidad: 206 A, 144 B, 96 de iNaturalist (celular) y unas pocas C o peores.
+- **Resultado ESC-50 (28 nov 2026):** 1840 audios, 46 clases (40 c/u), sin las 4 de aves. Script `scripts/fase1_bajar_esc50.py` → `datos/esc50/audio/` (no se sube) y `datos/esc50.csv` (sí se sube). Licencia CC BY-NC; citar a Piczak (2015).
 - **Solo mp3 y wav:** los `.m4a` de iNaturalist no se pueden leer sin instalar ffmpeg, así que se saltan.
 
 ## Limitaciones
