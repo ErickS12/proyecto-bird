@@ -62,7 +62,7 @@ Documento guía del proyecto. Se basa en la **propuesta v2** (`docs/propuesta-v2
 |---|---|---|---|---|---|
 | 01 | [Datos](01-datos.md) | A cantos · B fotos y ESC-50 | APIs y ESC-50 | Archivos + `metadatos.csv` | — |
 | 02 | [Preprocesamiento](02-preprocesamiento.md) | A | Audio | Ventanas de 3 s con sonido + separación en colección / validación / prueba | — |
-| 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET y MFCC) | E1 |
+| 03 | [Embeddings](03-embeddings.md) | A | Ventanas | Un vector por ventana (BirdNET 1024 y MFCC 26) | E1 |
 | 04 | [Recuperación kNN](04-recuperacion-knn.md) | A | Vector de consulta | Vecinos + votos por especie | E1, E2 |
 | 05 | [Clasificador](05-clasificador.md) | B | Vectores | Probabilidad por especie | E2 |
 | 06 | [Fusión y rechazo](06-fusion-y-rechazo.md) | B fusión · A umbral | Votos + probabilidades | Especie, %, ¿es ave? | E2, E4 |
@@ -90,14 +90,14 @@ Acordar estos formatos evita que el código de A y el de B choquen.
 Funciones que cada módulo expone (nombres sugeridos):
 
 ```python
-ventanas(audio, sr) -> list[np.ndarray]                      # 02
-embedding(ventana) -> np.ndarray                             # 03
-buscar(q, k) -> list[tuple[id_ventana, similitud]]           # 04
-votar(vecinos) -> dict[especie, float]                       # 04
+ventanas_con_sonido(y) -> list[(inicio_s, ventana)]           # 02 (src/preproceso.py)
+vectores_birdnet(modelo, ventanas) -> np.ndarray (n, 1024)   # 03 (src/embeddings.py)
+buscar(Q, X, k=5) -> (indices, cosenos)                      # 04 (src/knn.py)
+votar(especies, cosenos) -> pd.Series[especie, 0..1]        # 04
 clasificar(vectores) -> dict[especie, float]                 # 05
 fusionar(votos, probs, w) -> dict[especie, float]            # 06
 es_ave(similitud_max, umbral) -> bool                        # 06
-rocchio(q, relevantes, no_relevantes, a, b, g) -> np.ndarray # 07
+rocchio(q, relevantes, no_relevantes, a, b, g) -> np.ndarray # 07 (src/rocchio.py)
 fotos_para(puntuaciones, n) -> list[foto]                    # 08
 ```
 
