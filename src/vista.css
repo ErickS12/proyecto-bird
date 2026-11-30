@@ -75,11 +75,25 @@ footer { display: none !important; }
 .qc-foto { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; }
 .qc-foto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .qc-pie { font-size: 13px; line-height: 1.5; color: #5f6672; text-align: center; margin: 32px 0 0; }
-.qc-visor { border: 0; padding: 0; background: transparent; max-width: 90vw; max-height: 90vh; overflow: visible; }
+/* el visor vive en <body>, fuera de Gradio: lleva su propia letra. La foto se ajusta al hueco que dejan el pie y el botón */
+.qc-visor { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1000px); max-height: 92vh;
+  overflow: visible; font-family: "DM Sans", system-ui, sans-serif; }
 .qc-visor::backdrop { background: rgba(17, 24, 39, 0.8); }
-.qc-visor-caja { background: #fff; border-radius: 8px; padding: 16px; }
-.qc-visor img { display: block; max-width: 90vw; max-height: 80vh; margin: 0 auto; border-radius: 6px; }
-.qc-visor p { font-size: 14px; color: #111827; margin: 12px 0 0; white-space: pre-line; }
-.qc-visor button { margin-top: 12px; font: inherit; font-size: 14px; padding: 8px 16px; border: 1px solid #e5e7eb;
+.qc-visor-caja { background: #fff; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  max-height: 92vh; box-sizing: border-box; }
+.qc-visor img { display: block; max-width: 100%; max-height: calc(92vh - 140px); width: auto; height: auto;
+  object-fit: contain; align-self: center; border-radius: 6px; }
+.qc-visor p { font-size: 14px; color: #111827; margin: 0; white-space: pre-line; }
+.qc-visor button { align-self: flex-start; font: inherit; font-size: 14px; padding: 8px 16px; border: 1px solid #e5e7eb;
   border-radius: 6px; background: #fff; color: #111827; cursor: pointer; }
 .qc-visor button:focus-visible { outline: 2px solid #b8336a; outline-offset: 2px; }
+/* marcas de relevancia: discretas, en su propia línea de la fila; el único botón lleno de la página es Identificar */
+.qc-marcas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.qc-marca { font: inherit; font-size: 13px; line-height: 20px; min-height: 36px; margin: 0; box-sizing: border-box; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; color: var(--text); cursor: pointer; }
+.qc-marca:hover { background: var(--raised); }
+.qc-marca[data-v=si][aria-pressed=true] { background: #dcfce7; color: #14532d; border-color: #14532d; }
+.qc-marca[data-v=no][aria-pressed=true] { background: #fffbeb; color: #92400e; border-color: #92400e; }
+.qc-marca:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qc-ajuste { grid-column: 1 / -1; font-size: 14px; padding: 10px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); }
+@media (max-width: 700px) { .qc-marca { min-height: 44px; flex: 1 1 0; } }

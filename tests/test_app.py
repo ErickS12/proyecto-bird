@@ -52,7 +52,12 @@ class TestApp(unittest.TestCase):
     def analizar(self, segundos, vector):
         ventanas = lambda m, vs: np.tile(vector, (len(vs), 1))
         with mock.patch.object(app.embeddings, "vectores_birdnet", side_effect=ventanas):
-            return app.analizar(audio(segundos, self.tmp.name))
+            return app.analizar(audio(segundos, self.tmp.name))[0]
+
+    def analizar_estado(self, vector):
+        ventanas = lambda m, vs: np.tile(vector, (len(vs), 1))
+        with mock.patch.object(app.embeddings, "vectores_birdnet", side_effect=ventanas):
+            return app.analizar(audio(4, self.tmp.name))
 
     def test_ave(self):
         html = self.analizar(4, [1.0, 0.0, 0.0])
@@ -74,7 +79,7 @@ class TestApp(unittest.TestCase):
     def test_audio_ilegible(self):
         txt = Path(self.tmp.name) / "no_audio.txt"
         txt.write_text("esto no es audio")
-        self.assertIn("No se pudo leer el audio", app.analizar(str(txt)))
+        self.assertIn("No se pudo leer el audio", app.analizar(str(txt))[0])
 
     def test_pie(self):
         self.assertIn("Erick Méndez", vista.pie())
@@ -87,6 +92,34 @@ class TestApp(unittest.TestCase):
 
     def test_audio_corto(self):
         self.assertIn("al menos 3 s", self.analizar(1, [1.0, 0.0, 0.0]))
+
+    def test_botones_de_marca(self):
+        html = self.analizar(4, [1.0, 0.0, 0.0])
+        self.assertIn('data-id="A"', html)
+        self.assertIn(">Se parece</button>", html)
+        self.assertIn(">No se parece</button>", html)
+        self.assertIn('aria-pressed="false"', html)
+
+    def test_reajustar_con_marca(self):
+        html, estado, boton = self.analizar_estado([1.0, 0.0, 0.0])
+        self.assertTrue(boton.visible)
+        html2, estado2, _ = app.reajustar('{"si": ["B"], "no": []}', estado)
+        self.assertIn("Ajustado con tus marcas: 1 se parece, 0 no se parece.", html2)
+        self.assertFalse(np.allclose(estado2["q"], estado["q"]))  # otra ronda parte de q2
+
+    def test_reajustar_sin_marcas(self):
+        _, estado, _ = self.analizar_estado([1.0, 0.0, 0.0])
+        with mock.patch.object(app.gr, "Warning") as aviso:
+            salida = app.reajustar('{"si": [], "no": []}', estado)
+        aviso.assert_called_once()
+        self.assertIn("Marca al menos un canto", aviso.call_args[0][0])
+        self.assertEqual(len(salida), 3)  # gr.skip(): no toca el resultado
+
+    def test_marcadas_no_repiten_en_evidencia(self):
+        _, estado, _ = self.analizar_estado([1.0, 0.0, 0.0])
+        html, _, _ = app.reajustar('{"si": ["A"], "no": []}', estado)
+        self.assertNotIn("Ana", html)
+        self.assertIn("Beto", html)
 
 
 if __name__ == "__main__":

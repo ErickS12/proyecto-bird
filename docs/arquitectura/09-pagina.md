@@ -11,7 +11,7 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 - `gr.Gallery` con las fotos (módulo 08) y sus créditos.
 - Lista de cantos de evidencia para escuchar, con autor.
 - Si no es un ave: "se parece a: perro".
-- Botones "se parece / no se parece" (módulo 07), si da tiempo.
+- [x] Botones "se parece / no se parece" (módulo 07) y "Buscar de nuevo con mis marcas".
 
 **Listo cuando:** corre en local con `python app.py` y funciona con un audio grabado en el celular.
 
@@ -34,7 +34,7 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 - [ ] Grabar el video de respaldo.
 
 ## Estado actual
-`app.py` y `tests/test_app.py` listos (probados con datos falsos). Falta: W y UMBRAL reales (hoy 0.5, provisionales), "se parece a: perro" (ESC-50 en el índice de A), botones Rocchio (07), Hugging Face Spaces y el video.
+`app.py` y `tests/test_app.py` listos (probados con datos falsos). Falta: W y UMBRAL reales (hoy 0.5, provisionales), "se parece a: perro" (ESC-50 en el índice de A), Hugging Face Spaces y el video.
 
 ---
 
@@ -71,7 +71,7 @@ El color actual (frambuesa `#b8336a`) salió de una hoja de estilo genérica, si
 - **AC-8**: Al final de la página hay un pie con el equipo (Alejandro Poblano y Erick Méndez) y las fuentes: cantos de xeno-canto e iNaturalist, fotos de iNaturalist (crédito en cada foto) y el modelo BirdNET.
 - **AC-9**: Si el audio no se puede leer (archivo dañado o formato raro), la tarjeta dice "No se pudo leer el audio" en vez de mostrar un error de Gradio.
 - **AC-10**: `app.py` solo tiene la carga (`cargar`), el análisis (`analizar`) y el armado de la página. Todo el HTML vive en `src/vista.py` y todo el CSS en `src/vista.css`.
-- **AC-11**: Se conserva lo que ya existe: el estado vacío con las 12 aves, "El audio es muy corto", "No parece un canto de ave", la tarjeta principal, las 3 más probables, qué dijo cada método y las fotos con crédito.
+- **AC-11**: Se conserva lo que ya existe: el estado vacío con las 12 aves, "El audio es muy corto", "No parece un canto de ave", la tarjeta principal, las 3 más probables, qué dijo cada método y las fotos con crédito.- **AC-12**: Cada canto parecido trae los botones "Se parece" y "No se parece" (toggle, excluyentes, `aria-pressed`, discretos). Debajo del resultado, un botón secundario "Buscar de nuevo con mis marcas" (visible solo con resultado de ave) recalcula con Rocchio (módulo 07) y muestra "Ajustado con tus marcas: N se parece, M no se parece."; la evidencia nueva no repite las grabaciones marcadas. Sin marcas avisa "Marca al menos un canto…" y no recalcula. Un audio nuevo reinicia el estado.
 
 ### Opciones consideradas
 
@@ -145,6 +145,7 @@ Primero se reordena sin cambiar nada visible; luego se agrega una mejora a la ve
 5. Visor de fotos: un `<dialog>` con la foto grande y su crédito, abierto con un script en `gr.HTML(js_on_load=...)` que escucha los clics. Cumple **AC-6**.
 6. Pie con créditos y test. Cumple **AC-8**.
 7. Escribir la justificación del color en Decisiones y revisar responsivo y modo claro con el inspector. Cumple **AC-1**, **AC-2**, **AC-3**.
+8. Botones de marca en `vista.pagina` (`data-id` por fila), `reajustar(marcas, estado)` en `app.py` y un `js=` que lee el DOM y pasa un JSON a un `gr.Textbox` oculto; `analizar` guarda `{V, q, si, no}` en un `gr.State`. Cumple **AC-12**.
 
 ### Consecuencias
 **Mejora**: el diseño se cambia sin tocar la lógica; la demo funciona mejor en el celular; la evidencia se escucha sin salir de la página y sin internet.

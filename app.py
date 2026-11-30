@@ -1,8 +1,10 @@
 """Módulo 09 · Página Gradio. Solo une funciones de src/; los modelos y la colección se cargan una vez."""
+import json
+
 import gradio as gr
 import pandas as pd
 
-from src import clasificador, embeddings, fotos, fusion, knn, preproceso, vista
+from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rocchio, vista
 
 # shortcut: provisional, elegir con validación (fusion.elegir_w / elegir_umbral) cuando haya datos reales
 W = 0.5
@@ -20,31 +22,61 @@ def cargar():
     FOTOS = fotos.cargar_fotos()
 
 
-def analizar(ruta):
-    """Audio -> HTML del resultado."""
-    if ruta is None:
-        return vista.aviso("Falta el audio", "Sube o graba un audio y pulsa Identificar.", FOTOS)
-    try:
-        senal = preproceso.cargar(ruta)
-    except Exception:  # archivo dañado o formato que librosa/soundfile no abren
-        return vista.aviso("No se pudo leer el audio", "Prueba con otro archivo (mp3, wav, m4a u ogg).", FOTOS)
-    vs = preproceso.ventanas_con_sonido(senal)
-    if not vs:
-        return vista.aviso("El audio es muy corto", "Debe durar al menos 3 s.", FOTOS)
-    V = embeddings.vectores_birdnet(modelo_bn, [v for _, v in vs])
-    Q = preparar(V)
+def _mostrar(Q, estado, nota=""):
+    """Busca con Q (consulta ya preparada), fusiona y arma (HTML, estado, botón Buscar de nuevo)."""
+    V = estado["V"]
     idx, cos = knn.buscar(Q, X)
     votos = knn.votar(tabla.especie.to_numpy()[idx], cos)
-    probs = clasificador.clasificar(V)
+    probs = clasificador.clasificar(V)  # Rocchio solo ayuda al kNN; el clasificador no cambia
     similitud_max = float(cos.max())  # pendiente acordar con A: máximo global vs promedio de máximos
     r = fusion.resultado(votos, probs, W, similitud_max, UMBRAL)
     if not r["es_ave"]:  # pendiente: "se parece a: perro" (necesita ESC-50 en el índice de A)
-        return vista.aviso("No parece un canto de ave",
-                           "No se parece lo suficiente a ninguna de las aves. Prueba grabar más cerca o con menos ruido.", FOTOS)
+        return (vista.aviso("No parece un canto de ave",
+                            "No se parece lo suficiente a ninguna de las aves. Prueba grabar más cerca o con menos ruido.", FOTOS),
+                None, gr.Button(visible=False))
     puntos = fusion.fusionar(votos, probs, W)
-    evidencia = [(metadatos.loc[id_], sim)
-                 for id_, sim in knn.grabaciones_parecidas(Q, X, tabla.id_grabacion).head(3).items()]
-    return vista.pagina(r, puntos, votos, probs, fotos.fotos_para(puntos, fotos=FOTOS), evidencia, FOTOS)
+    vistas = knn.grabaciones_parecidas(Q, X, tabla.id_grabacion).drop(estado["si"] + estado["no"], errors="ignore")
+    evidencia = [(metadatos.loc[id_], sim) for id_, sim in vistas.head(3).items()]
+    html = vista.pagina(r, puntos, votos, probs, fotos.fotos_para(puntos, fotos=FOTOS), evidencia, FOTOS, nota, marcas=True)
+    return html, estado, gr.Button(visible=True)
+
+
+def _aviso(titulo, texto):
+    return vista.aviso(titulo, texto, FOTOS), None, gr.Button(visible=False)
+
+
+def analizar(ruta):
+    """Audio -> (HTML del resultado, estado de la sesión, botón Buscar de nuevo)."""
+    if ruta is None:
+        return _aviso("Falta el audio", "Sube o graba un audio y pulsa Identificar.")
+    try:
+        senal = preproceso.cargar(ruta)
+    except Exception:  # archivo dañado o formato que librosa/soundfile no abren
+        return _aviso("No se pudo leer el audio", "Prueba con otro archivo (mp3, wav, m4a u ogg).")
+    vs = preproceso.ventanas_con_sonido(senal)
+    if not vs:
+        return _aviso("El audio es muy corto", "Debe durar al menos 3 s.")
+    V = embeddings.vectores_birdnet(modelo_bn, [v for _, v in vs])
+    estado = {"V": V, "q": rocchio.consulta_promedio(V), "si": [], "no": []}
+    return _mostrar(preparar(V), estado)
+
+
+def reajustar(marcas, estado):
+    """Marcas del DOM (JSON {"si": [ids], "no": [ids]}) -> Rocchio -> nuevo resultado."""
+    if not estado:
+        return gr.skip(), gr.skip(), gr.skip()
+    m = json.loads(marcas or "{}")
+    ids = tabla.id_grabacion.to_numpy()
+    # solo ids que existen en la colección (vienen del navegador)
+    vec = lambda lista: [rocchio.consulta_promedio(X[ids == i]) for i in lista if (ids == i).any()]
+    R, N = vec(m.get("si", [])), vec(m.get("no", []))
+    if not (R or N):
+        gr.Warning("Marca al menos un canto como 'Se parece' o 'No se parece'.")
+        return gr.skip(), gr.skip(), gr.skip()
+    q2 = rocchio.rocchio(estado["q"], R, N)
+    estado = {**estado, "q": q2, "si": estado["si"] + m.get("si", []), "no": estado["no"] + m.get("no", [])}
+    nota = f"Ajustado con tus marcas: {len(estado['si'])} se parece, {len(estado['no'])} no se parece."
+    return _mostrar(q2, estado, nota)
 
 
 # ---------- Página ----------
@@ -58,12 +90,17 @@ with gr.Blocks(title="¿Quién canta?") as demo:
             boton = gr.Button("Identificar", variant="primary", size="lg")
             gr.HTML('<p class="qc-nota-audio">Mínimo 3 s de canto.</p>')
         with gr.Column(scale=4, min_width=320):
-            resultado = gr.HTML(js_on_load=vista.VISOR_JS)
+            resultado = gr.HTML(js_on_load=vista.VISOR_JS + vista.MARCAS_JS)
+            de_nuevo = gr.Button("Buscar de nuevo con mis marcas", variant="secondary", visible=False)
+            marcas = gr.Textbox(visible=False)  # recibe del js las marcas leídas del DOM
+            estado = gr.State()
     gr.HTML(vista.pie())
     # paso 1: aviso y botón apagado; paso 2: análisis; paso 3: botón activo y bajar al resultado
-    boton.click(lambda: (vista.escuchando(), gr.Button(interactive=False)), None, [resultado, boton]).then(
-        analizar, audio, resultado).then(
+    boton.click(lambda: (vista.escuchando(), gr.Button(interactive=False), gr.Button(visible=False)), None,
+                [resultado, boton, de_nuevo]).then(
+        analizar, audio, [resultado, estado, de_nuevo]).then(
         lambda: gr.Button(interactive=True), None, boton, js=vista.SCROLL_JS)
+    de_nuevo.click(reajustar, [marcas, estado], [resultado, estado, de_nuevo], js=vista.LEER_MARCAS_JS)
     demo.load(lambda: vista.inicio(FOTOS), None, resultado)
 
 if __name__ == "__main__":

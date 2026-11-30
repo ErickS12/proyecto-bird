@@ -40,7 +40,7 @@ def _cancion(m):
     return f'<a href="{escape(m.url)}" target="_blank" rel="noopener">Escuchar en {escape(m.fuente)}</a>'
 
 
-def pagina(r, puntos, votos, probs, galeria, evidencia, fotos):
+def pagina(r, puntos, votos, probs, galeria, evidencia, fotos, nota="", marcas=False):
     e = r["especie"]
     cientifico = ((fotos or {}).get(e) or [{}])[0].get("cientifico", "")
     portada = f'<img class="qc-portada" src="{_src(galeria[0][0])}" alt="{escape(e)}">' if galeria else ""
@@ -54,14 +54,17 @@ def pagina(r, puntos, votos, probs, galeria, evidencia, fotos):
         f'<li><span>{m}</span><span>{escape(e_)}</span><span class="num">{100 * p:.0f}%</span></li>'
         for m, (e_, p) in (("kNN", max(dict(votos).items(), key=lambda x: x[1])),
                            ("Clasificador", max(probs.items(), key=lambda x: x[1]))))
+    botones = ('<span class="qc-marcas"><button type="button" class="qc-marca" data-v="si" aria-pressed="false">Se parece</button>'
+               '<button type="button" class="qc-marca" data-v="no" aria-pressed="false">No se parece</button></span>') if marcas else ""
     filas = "".join(
-        f'<li><div><b>{escape(m.especie)}</b><small>{escape(m.autor)} · {escape(m.fuente)}</small></div>'
-        f'<span class="num">{sim:.2f}</span>{_cancion(m)}</li>'
+        f'<li data-id="{escape(str(m.name))}"><div><b>{escape(m.especie)}</b><small>{escape(m.autor)} · {escape(m.fuente)}</small></div>'
+        f'<span class="num">{sim:.2f}</span>{botones}{_cancion(m)}</li>'
         for m, sim in evidencia)
     figuras = "".join(
         f'<figure><button type="button" class="qc-foto"><img src="{_src(ruta)}" alt="{escape(pie.split(" · ")[0])}"></button>'
         f'<figcaption>{escape(pie)}</figcaption></figure>' for ruta, pie in galeria)
-    return f"""<div class="qc">
+    nota = f'<p class="qc-ajuste qc-span">{escape(nota)}</p>' if nota else ""
+    return f"""<div class="qc">{nota}
 <div class="qc-card qc-span qc-cabeza">{portada}<div>
   <p class="qc-etiqueta">El ave que canta es</p>
   <h2>{escape(e)}</h2><p class="qc-cientifico">{escape(cientifico)}</p>
@@ -114,6 +117,23 @@ element.addEventListener('click', e => {
   d.showModal();
 });
 """
+
+# Marcas "se parece"/"no se parece": un botón activo se desmarca al tocarlo y el otro del par se apaga.
+MARCAS_JS = """
+element.addEventListener('click', e => {
+  const b = e.target.closest('.qc-marca');
+  if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.parentElement.querySelectorAll('.qc-marca').forEach(o => o.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', String(on));
+});
+"""
+
+# Lee las marcas del DOM y las manda a Python como texto JSON (el valor devuelto por js reemplaza a las entradas).
+LEER_MARCAS_JS = """(m, e) => {
+  const por = v => [...document.querySelectorAll(`.qc-evidencia li[data-id]:has(.qc-marca[data-v=${v}][aria-pressed=true])`)].map(li => li.dataset.id);
+  return [JSON.stringify({si: por('si'), no: por('no')}), e];
+}"""
 
 # Corre tras pintar el resultado; solo baja si el borde superior de la tarjeta no se ve.
 SCROLL_JS = """() => { setTimeout(() => {
