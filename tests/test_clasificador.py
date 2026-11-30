@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import keras
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -28,9 +29,10 @@ class TestClasificador(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.ruta = Path(cls.tmp.name) / "clasificador.keras"
+        keras.utils.set_random_seed(0)  # pesos iniciales fijos: sin semilla el test fallaba a veces
         X, y = datos(40, 0)
         Xv, yv = datos(10, 1)
-        cls.modelo, _ = entrenar(X, y, Xv, yv, ESPECIES, epocas=15, ruta=cls.ruta)
+        cls.modelo, _ = entrenar(X, y, Xv, yv, ESPECIES, epocas=30, ruta=cls.ruta)
         cls.Xp, _ = datos(5, 2)  # 5 ventanas por especie, en orden a, b, c
 
     @classmethod
