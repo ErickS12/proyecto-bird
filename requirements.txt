@@ -1,0 +1,21 @@
+# Python 3.12 · versiones con las que corre el proyecto (1 dic 2026)
+# Instalar:  python -m pip install -r requirements.txt
+
+# Página
+gradio==6.32.0
+
+# Audio y BirdNET (birdnet trae ai-edge-litert, onnxruntime, pyarrow, scipy…)
+birdnet==1.6.0
+ai-edge-litert==2.4.1
+librosa==1.0.1
+soundfile==0.14.0
+
+# Clasificador (Keras con TensorFlow de backend)
+keras==3.15.1
+tensorflow==2.21.0
+
+# Datos, kNN, métricas y gráficas
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
