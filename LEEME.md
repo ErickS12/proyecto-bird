@@ -63,6 +63,18 @@ App móvil, entrenar modelos, buscar canto a partir de foto, todas las especies 
 | `docs/ideas/aves-mexico.md` | La idea completa: auditoría de apps, diferenciadores, datos, supuestos, alcance |
 | `docs/plan-diapositivas.md` | Contenido de las 15 diapositivas + plan de actividades |
 | `docs/referencias/` | Capturas de Merlin, BirdNET y Picture Bird |
+| `docs/arquitectura/` | Diseño por módulo (01–10): qué hace, estado y pendientes |
+| `docs/mejoras-1dic.md` | Mejoras del 1 dic: rechazo con ESC-50, evaluación parte B, página más rápida, ajustes de la interfaz |
+
+## Avances
+- **1 dic 2026:**
+  - el clasificador quedó entrenado (20 épocas) y `w = 0.3` se eligió en validación;
+  - E2: fusión 92.7 % y clasificador 93.8 % en prueba;
+  - E3: P@5 de fotos 0.929;
+  - la página rechaza ruidos con ESC-50 ("Se parece a: una sirena");
+  - cada identificación bajó de ~35 s a ~1 s.
+
+  Detalle en [`docs/mejoras-1dic.md`](docs/mejoras-1dic.md).
 
 ## Pendientes por resolver
 - ¿Qué pide exactamente la rúbrica de la profesora?
