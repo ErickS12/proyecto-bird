@@ -14,6 +14,8 @@ Para comparar vectores con coseno conviene que todos midan 1 (norma L2):
 
        v_norm = v / ||v||        con ||v|| = sqrt(v_1² + v_2² + … + v_D²)
 """
+import atexit
+
 import numpy as np
 import librosa
 
@@ -34,13 +36,27 @@ def cargar_birdnet():
     return birdnet.load("acoustic", "2.4", "tf", library="litert")
 
 
-def vectores_birdnet(modelo, ventanas, sr=SR):
+def abrir_sesion_birdnet(modelo):
+    """Sesión de BirdNET que deja vivos sus procesos para reutilizarlos en cada consulta (página).
+
+    Sin sesión, cada llamada arranca procesos nuevos y en Windows cada uno vuelve a importar
+    el script principal (en app.py: Gradio + Keras), lo que tarda decenas de segundos.
+    Llamar desde `if __name__ == "__main__":`.
+    """
+    sesion = modelo.encode_session(batch_size=32, n_workers=1)
+    sesion.__enter__()
+    atexit.register(sesion.__exit__, None, None, None)
+    return sesion
+
+
+def vectores_birdnet(modelo, ventanas, sr=SR, sesion=None):
     """Un vector de 1024 por ventana de 3 s → matriz (n_ventanas, 1024).
 
     Cada ventana se le pasa a BirdNET como un audio aparte, así la fila i
-    corresponde exactamente a la ventana i.
+    corresponde exactamente a la ventana i. Con `sesion` (abrir_sesion_birdnet) reutiliza sus procesos.
     """
-    res = modelo.encode_arrays([(v, sr) for v in ventanas], batch_size=32)
+    datos = [(v, sr) for v in ventanas]
+    res = sesion.run_arrays(datos) if sesion else modelo.encode_arrays(datos, batch_size=32)
     return np.asarray(res.embeddings[:, 0, :], dtype=np.float32)
 
 

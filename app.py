@@ -2,6 +2,7 @@
 import json
 
 import gradio as gr
+import numpy as np
 import pandas as pd
 
 from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rechazo, rocchio, vista
@@ -9,17 +10,21 @@ from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rechaz
 # elegida en validación con scripts/fase3_evaluar_b.py (resultados/w_validacion.csv)
 W = 0.3
 
-modelo_bn = X = tabla = preparar = metadatos = FOTOS = XR = tabla_r = None
+modelo_bn = sesion_bn = X = tabla = preparar = metadatos = FOTOS = XR = tabla_r = None
 
 
 def cargar():
     """Carga modelo, colección, ruidos ESC-50 (colección), metadatos y fotos (una sola vez, antes de launch)."""
-    global modelo_bn, X, tabla, preparar, metadatos, FOTOS, XR, tabla_r
+    global modelo_bn, sesion_bn, X, tabla, preparar, metadatos, FOTOS, XR, tabla_r
     modelo_bn = embeddings.cargar_birdnet()
+    sesion_bn = embeddings.abrir_sesion_birdnet(modelo_bn)  # procesos de BirdNET una sola vez, no en cada consulta
     X, tabla, preparar = knn.cargar_coleccion("birdnet")
     XR, tabla_r = rechazo.cargar_ruidos()
     metadatos = pd.read_csv(fotos.RAIZ / "datos" / "metadatos.csv").set_index("id_grabacion")
     FOTOS = fotos.cargar_fotos()
+    # calentar: la 1.ª consulta arranca los procesos de BirdNET y carga Keras (~20 s); mejor al iniciar que al usuario
+    silencio = np.zeros(preproceso.SR * 3, dtype=np.float32)
+    clasificador.clasificar(embeddings.vectores_birdnet(modelo_bn, [silencio], sesion=sesion_bn))
 
 
 def _mostrar(Q, estado, nota=""):
@@ -31,7 +36,8 @@ def _mostrar(Q, estado, nota=""):
     puntaje = rechazo.puntaje_ave(Q, X, XR)
     r = fusion.resultado(votos, probs, W, puntaje, rechazo.UMBRAL_AVE)
     if not r["es_ave"]:
-        parecido = rechazo.se_parece_a(Q, XR, tabla_r).replace("_", " ")
+        cat = rechazo.se_parece_a(Q, XR, tabla_r)
+        parecido = vista.RUIDOS.get(cat, cat.replace("_", " "))
         return (vista.aviso("No parece un canto de ave",
                             f"Se parece a: {parecido}. Prueba grabar más cerca o con menos ruido.", FOTOS),
                 None, gr.Button(visible=False))
@@ -57,7 +63,7 @@ def analizar(ruta):
     vs = preproceso.ventanas_con_sonido(senal)
     if not vs:
         return _aviso("El audio es muy corto", "Debe durar al menos 3 s.")
-    V = embeddings.vectores_birdnet(modelo_bn, [v for _, v in vs])
+    V = embeddings.vectores_birdnet(modelo_bn, [v for _, v in vs], sesion=sesion_bn)
     estado = {"V": V, "q": rocchio.consulta_promedio(V), "si": [], "no": []}
     return _mostrar(preparar(V), estado)
 
@@ -92,14 +98,16 @@ with gr.Blocks(title="¿Quién canta?") as demo:
             gr.HTML('<p class="qc-nota-audio">Mínimo 3 s de canto.</p>')
         with gr.Column(scale=4, min_width=320):
             resultado = gr.HTML(js_on_load=vista.VISOR_JS + vista.MARCAS_JS)
-            de_nuevo = gr.Button("Buscar de nuevo con mis marcas", variant="secondary", visible=False)
+            de_nuevo = gr.Button("Buscar de nuevo con mis marcas", variant="secondary", visible=False,
+                                 elem_id="qc-de-nuevo")  # oculto por CSS: lo pulsa el botón de la tarjeta
             marcas = gr.Textbox(visible=False)  # recibe del js las marcas leídas del DOM
             estado = gr.State()
     gr.HTML(vista.pie())
     # paso 1: aviso y botón apagado; paso 2: análisis; paso 3: botón activo y bajar al resultado
     boton.click(lambda: (vista.escuchando(), gr.Button(interactive=False), gr.Button(visible=False)), None,
                 [resultado, boton, de_nuevo]).then(
-        analizar, audio, [resultado, estado, de_nuevo]).then(
+        # sin el contador de Gradio: se encimaba sobre "Escuchando el canto…", que ya avisa
+        analizar, audio, [resultado, estado, de_nuevo], show_progress="hidden").then(
         lambda: gr.Button(interactive=True), None, boton, js=vista.SCROLL_JS)
     de_nuevo.click(reajustar, [marcas, estado], [resultado, estado, de_nuevo], js=vista.LEER_MARCAS_JS)
     demo.load(lambda: vista.inicio(FOTOS), None, resultado)

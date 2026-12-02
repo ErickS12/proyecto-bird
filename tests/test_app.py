@@ -53,12 +53,12 @@ class TestApp(unittest.TestCase):
         self.tmp.cleanup()
 
     def analizar(self, segundos, vector):
-        ventanas = lambda m, vs: np.tile(vector, (len(vs), 1))
+        ventanas = lambda m, vs, **kw: np.tile(vector, (len(vs), 1))
         with mock.patch.object(app.embeddings, "vectores_birdnet", side_effect=ventanas):
             return app.analizar(audio(segundos, self.tmp.name))[0]
 
     def analizar_estado(self, vector):
-        ventanas = lambda m, vs: np.tile(vector, (len(vs), 1))
+        ventanas = lambda m, vs, **kw: np.tile(vector, (len(vs), 1))
         with mock.patch.object(app.embeddings, "vectores_birdnet", side_effect=ventanas):
             return app.analizar(audio(4, self.tmp.name))
 
@@ -91,7 +91,7 @@ class TestApp(unittest.TestCase):
     def test_no_ave(self):
         html = self.analizar(4, [0.0, 0.0, 1.0])
         self.assertIn("No parece", html)
-        self.assertIn("Se parece a: dog", html)
+        self.assertIn("Se parece a: un perro", html)
         self.assertNotIn("Ana", html)
 
     def test_audio_corto(self):
@@ -103,6 +103,8 @@ class TestApp(unittest.TestCase):
         self.assertIn(">Se parece</button>", html)
         self.assertIn(">No se parece</button>", html)
         self.assertIn('aria-pressed="false"', html)
+        self.assertIn('class="qc-de-nuevo"', html)  # Buscar de nuevo, junto a las marcas
+        self.assertIn("qc-estado-marcas", html)
 
     def test_reajustar_con_marca(self):
         html, estado, boton = self.analizar_estado([1.0, 0.0, 0.0])
@@ -124,7 +126,7 @@ class TestApp(unittest.TestCase):
         estado = {**estado, "q": np.array([0.0, 0.0, 1.0])}  # consulta ya cerca del ruido
         html, _, boton = app.reajustar('{"si": [], "no": ["A"]}', estado)
         self.assertIn("No parece", html)
-        self.assertIn("Se parece a: dog", html)
+        self.assertIn("Se parece a: un perro", html)
         self.assertFalse(boton.visible)
 
     def test_marcadas_no_repiten_en_evidencia(self):

@@ -40,6 +40,25 @@ def _cancion(m):
     return f'<a href="{escape(m.url)}" target="_blank" rel="noopener">Escuchar en {escape(m.fuente)}</a>'
 
 
+# Categorías de ESC-50 (las 46 que usamos) en español, para "Se parece a: …"
+RUIDOS = {
+    "airplane": "un avión", "breathing": "una respiración", "brushing_teeth": "alguien cepillándose los dientes",
+    "can_opening": "una lata al abrirse", "car_horn": "un claxon", "cat": "un gato", "chainsaw": "una motosierra",
+    "church_bells": "campanas de iglesia", "clapping": "aplausos", "clock_alarm": "un despertador",
+    "clock_tick": "el tictac de un reloj", "coughing": "tos", "cow": "una vaca", "crackling_fire": "fuego crepitando",
+    "crickets": "grillos", "crying_baby": "un bebé llorando", "dog": "un perro", "door_wood_creaks": "una puerta rechinando",
+    "door_wood_knock": "golpes en una puerta", "drinking_sipping": "alguien bebiendo", "engine": "un motor",
+    "fireworks": "fuegos artificiales", "footsteps": "pasos", "frog": "una rana", "glass_breaking": "un vidrio rompiéndose",
+    "hand_saw": "un serrucho", "helicopter": "un helicóptero", "insects": "insectos", "keyboard_typing": "un teclado",
+    "laughing": "risas", "mouse_click": "clics de ratón", "pig": "un cerdo", "pouring_water": "agua al servirse",
+    "rain": "lluvia", "sea_waves": "olas del mar", "sheep": "una oveja", "siren": "una sirena", "sneezing": "un estornudo",
+    "snoring": "ronquidos", "thunderstorm": "una tormenta", "toilet_flush": "un escusado", "train": "un tren",
+    "vacuum_cleaner": "una aspiradora", "washing_machine": "una lavadora", "water_drops": "gotas de agua", "wind": "viento",
+}
+
+SIN_MARCAS ="Marca si cada canto se parece o no al tuyo y luego busca de nuevo."
+
+
 def pagina(r, puntos, votos, probs, galeria, evidencia, fotos, nota="", marcas=False):
     e = r["especie"]
     cientifico = ((fotos or {}).get(e) or [{}])[0].get("cientifico", "")
@@ -63,6 +82,9 @@ def pagina(r, puntos, votos, probs, galeria, evidencia, fotos, nota="", marcas=F
     figuras = "".join(
         f'<figure><button type="button" class="qc-foto"><img src="{_src(ruta)}" alt="{escape(pie.split(" · ")[0])}"></button>'
         f'<figcaption>{escape(pie)}</figcaption></figure>' for ruta, pie in galeria)
+    # el botón de aquí solo dispara el gr.Button oculto (#qc-de-nuevo), para que quede junto a las marcas
+    rehacer = ('<p class="qc-estado-marcas" aria-live="polite">' + SIN_MARCAS + '</p>'
+               '<button type="button" class="qc-de-nuevo">Buscar de nuevo con mis marcas</button>') if marcas else ""
     nota = f'<p class="qc-ajuste qc-span">{escape(nota)}</p>' if nota else ""
     return f"""<div class="qc">{nota}
 <div class="qc-card qc-span qc-cabeza">{portada}<div>
@@ -73,7 +95,7 @@ def pagina(r, puntos, votos, probs, galeria, evidencia, fotos, nota="", marcas=F
 <div class="qc-card"><h3>Las 3 más probables</h3><ul class="qc-barras">{barras}</ul>
   <h4>Qué dijo cada método</h4><ul class="qc-metodos">{metodos}</ul></div>
 <div class="qc-card"><h3>Cantos parecidos de la colección</h3><ul class="qc-evidencia">{filas}</ul>
-  <p class="qc-nota">Similitud coseno de 0 a 1 con tu grabación.</p></div>
+  {rehacer}<p class="qc-nota">Similitud coseno de 0 a 1 con tu grabación.</p></div>
 <div class="qc-card qc-span"><h3>Fotos</h3><div class="qc-fotos">{figuras}</div></div>
 </div>"""
 
@@ -119,13 +141,24 @@ element.addEventListener('click', e => {
 """
 
 # Marcas "se parece"/"no se parece": un botón activo se desmarca al tocarlo y el otro del par se apaga.
+# Cada clic actualiza el aviso con el conteo; "Buscar de nuevo" de la tarjeta pulsa el gr.Button oculto.
 MARCAS_JS = """
 element.addEventListener('click', e => {
+  if (e.target.closest('.qc-de-nuevo')) {
+    const g = document.getElementById('qc-de-nuevo');
+    (g && g.tagName !== 'BUTTON' ? g.querySelector('button') : g)?.click();
+    return;
+  }
   const b = e.target.closest('.qc-marca');
   if (!b) return;
   const on = b.getAttribute('aria-pressed') !== 'true';
   b.parentElement.querySelectorAll('.qc-marca').forEach(o => o.setAttribute('aria-pressed', 'false'));
   b.setAttribute('aria-pressed', String(on));
+  const n = v => element.querySelectorAll(`.qc-marca[data-v=${v}][aria-pressed=true]`).length;
+  const s = element.querySelector('.qc-estado-marcas');
+  if (s) s.textContent = n('si') + n('no')
+    ? `Registrado: ${n('si')} «se parece» y ${n('no')} «no se parece». Pulsa «Buscar de nuevo con mis marcas».`
+    : '""" + SIN_MARCAS + """';
 });
 """
 
