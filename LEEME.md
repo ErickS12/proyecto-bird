@@ -65,8 +65,15 @@ App móvil, entrenar modelos, buscar canto a partir de foto, todas las especies 
 | `docs/referencias/` | Capturas de Merlin, BirdNET y Picture Bird |
 | `docs/arquitectura/` | Diseño por módulo (01–10): qué hace, estado y pendientes |
 | `docs/mejoras-1dic.md` | Mejoras del 1 dic: rechazo con ESC-50, evaluación parte B, página más rápida, ajustes de la interfaz |
+| `docs/mejoras-2dic.md` | Avances del 2 dic: reporte, teoría y código explicado, scripts de E1, E4, E5 y E6, tests nuevos |
 
 ## Avances
+- **2 dic 2026:**
+  - reporte final, teoría y código explicado en `docs/reporte/`;
+  - scripts que repiten E1, E4 y E5 (coinciden con el reporte) y script de E6 listo, faltan los audios;
+  - tests: de 31 a 64, todos pasan.
+
+  Detalle en [`docs/mejoras-2dic.md`](docs/mejoras-2dic.md).
 - **1 dic 2026:**
   - el clasificador quedó entrenado (20 épocas) y `w = 0.3` se eligió en validación;
   - E2: fusión 92.7 % y clasificador 93.8 % en prueba;
