@@ -16,6 +16,8 @@ Mide si el sistema funciona, con las métricas de los Labs 6–7 y siempre sobre
 | E5 | ¿Una ronda de Rocchio mejora? (simulado) | P@5 y mAP antes y después | 07 |
 | E6 | ¿Funciona con audio de celular? | Aciertos | Todo |
 
+Parte B: `scripts/fase3_evaluar_b.py` (épocas, W, E2, E3) → `resultados/`
+
 ## Qué queremos lograr
 - Una tabla y una gráfica por experimento, listas para el reporte.
 - Responder cada pregunta aunque la respuesta sea "no mejora".
