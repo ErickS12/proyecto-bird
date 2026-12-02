@@ -1,0 +1,4 @@
+metodo,aves,ruidos,aves_aceptadas,ruidos_rechazados,ruidos_nunca_vistos,categoria_exacta
+ESC-50 en el índice,96,368,0.9479166666666666,0.9864130434782609,0.9782608695652174,0.6820652173913043
+"BirdNET, categorías que no son aves",96,368,1.0,0.625,,
+"BirdNET, umbral de confianza",96,368,0.9583333333333334,0.9619565217391305,,
