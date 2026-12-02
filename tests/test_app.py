@@ -119,6 +119,14 @@ class TestApp(unittest.TestCase):
         self.assertIn("Marca al menos un canto", aviso.call_args[0][0])
         self.assertEqual(len(salida), 3)  # gr.skip(): no toca el resultado
 
+    def test_reajustar_a_ruido_rechaza(self):
+        _, estado, _ = self.analizar_estado([1.0, 0.0, 0.0])
+        estado = {**estado, "q": np.array([0.0, 0.0, 1.0])}  # consulta ya cerca del ruido
+        html, _, boton = app.reajustar('{"si": [], "no": ["A"]}', estado)
+        self.assertIn("No parece", html)
+        self.assertIn("Se parece a: dog", html)
+        self.assertFalse(boton.visible)
+
     def test_marcadas_no_repiten_en_evidencia(self):
         _, estado, _ = self.analizar_estado([1.0, 0.0, 0.0])
         html, _, _ = app.reajustar('{"si": ["A"], "no": []}', estado)
