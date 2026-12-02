@@ -13,3 +13,6 @@ datos/fotos/
 
 # Llaves y configuración local
 .env
+
+# Logs de corridas locales
+*.log
