@@ -1,0 +1,5 @@
+metodo,aciertos,consultas,exactitud
+kNN,85,96,0.885
+clasificador,90,96,0.938
+fusión (w=0.3),89,96,0.927
+BirdNET directo,89,96,0.927
