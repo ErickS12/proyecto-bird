@@ -34,7 +34,7 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 - [ ] Grabar el video de respaldo.
 
 ## Estado actual
-`app.py` y `tests/test_app.py` listos (probados con datos falsos). El rechazo ya usa ESC-50 (`rechazo.puntaje_ave`, `UMBRAL_AVE`) y muestra "Se parece a". Falta: W real (hoy 0.5, provisional), Hugging Face Spaces y el video.
+`app.py` probado con datos reales (1 dic 2026): acierta cantos de prueba y rechaza ruidos de ESC-50 con "Se parece a". W = 0.3 (validación). Falta: Hugging Face Spaces y el video.
 
 ---
 

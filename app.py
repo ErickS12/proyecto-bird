@@ -6,8 +6,8 @@ import pandas as pd
 
 from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rechazo, rocchio, vista
 
-# shortcut: provisional, elegir con validación (fusion.elegir_w) cuando haya datos reales
-W = 0.5
+# elegida en validación con scripts/fase3_evaluar_b.py (resultados/w_validacion.csv)
+W = 0.3
 
 modelo_bn = X = tabla = preparar = metadatos = FOTOS = XR = tabla_r = None
 

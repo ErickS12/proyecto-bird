@@ -10,8 +10,8 @@ Mide si el sistema funciona, con las métricas de los Labs 6–7 y siempre sobre
 | # | Pregunta | Métrica | Módulos |
 |---|---|---|---|
 | E1 | ¿BirdNET recupera mejor que MFCC? | P@5, mAP, curvas PR | 03, 04 |
-| E2 | ¿Qué decide mejor: kNN, BirdNET directo, clasificador o fusión? | Exactitud, matriz de confusión, % de desacuerdo | 04, 05, 06 |
-| E3 | ¿Las fotos son de la especie correcta? | P@5, mAP | 08 |
+| E2 | ¿Qué decide mejor: kNN, BirdNET directo, clasificador o fusión? | Exactitud, matriz de confusión, % de desacuerdo | 04, 05, 06 · ✅ `resultados/resumen_b.md` |
+| E3 | ¿Las fotos son de la especie correcta? | P@5, mAP | 08 · ✅ `resultados/resumen_b.md` |
 | E4 | ¿Confunde ruidos con aves? Umbral kNN contra clases no-ave de BirdNET | Falsos positivos | 06 |
 | E5 | ¿Una ronda de Rocchio mejora? (simulado) | P@5 y mAP antes y después | 07 |
 | E6 | ¿Funciona con audio de celular? | Aciertos | Todo |

@@ -1,6 +1,6 @@
 # 06 · Fusión y rechazo "no es un ave"
 
-**Responsable:** B (fusión) · A (umbral de rechazo) · **Estado:** código ✅ (28 nov 2026): `src/fusion.py` (`es_ave`, `fusionar`, `resultado`, `elegir_w`, `elegir_umbral`), `tests/test_fusion.py` · falta elegir `w` con validación real · **rechazo (A) ✅ (29 nov 2026):** `src/rechazo.py`, `notebooks/06_rechazo.ipynb` · **Fechas:** 3–4 dic · **Experimentos:** E2, E4
+**Responsable:** B (fusión) · A (umbral de rechazo) · **Estado:** código ✅ (28 nov 2026): `src/fusion.py` (`es_ave`, `fusionar`, `resultado`, `elegir_w`, `elegir_umbral`), `tests/test_fusion.py` · `w = 0.3` elegida en validación ✅ (1 dic 2026) · **rechazo (A) ✅ (29 nov 2026):** `src/rechazo.py`, `notebooks/06_rechazo.ipynb` · **Fechas:** 3–4 dic · **Experimentos:** E2, E4
 
 ## Qué hace
 1. **Rechazo:** decide si el audio es un ave. Si no, dice a qué ruido se parece ("perro").
@@ -61,6 +61,6 @@ Si no es ave, `se_parece_a` da la clase de ESC-50 con más votos ("se parece a: 
 ## Pendientes
 - [x] ¿Qué clases no-ave trae BirdNET? **11:** Dog, Engine, Environmental, Fireworks, Gun, Human non-vocal, Human vocal, Human whistle, Noise, Power tools, Siren (ver README, Fase 0).
 - [x] Elegir umbral de rechazo → ESC-50 en el buscador, `UMBRAL_AVE = 0.5` (parte A).
-- [ ] Elegir `w` (parte B).
+- [x] Elegir `w` (parte B) → 0.3 (1 dic 2026, `resultados/w_validacion.csv`).
 - [x] Cambiar `app.py` para usar `rechazo.puntaje_ave` y `se_parece_a` (parte B) (1 dic 2026).
 - [ ] E4 con prueba (ESC-50 fold 5) y comparar con las clases no-ave de BirdNET (módulo 10).
