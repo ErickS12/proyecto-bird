@@ -62,5 +62,5 @@ Si no es ave, `se_parece_a` da la clase de ESC-50 con más votos ("se parece a: 
 - [x] ¿Qué clases no-ave trae BirdNET? **11:** Dog, Engine, Environmental, Fireworks, Gun, Human non-vocal, Human vocal, Human whistle, Noise, Power tools, Siren (ver README, Fase 0).
 - [x] Elegir umbral de rechazo → ESC-50 en el buscador, `UMBRAL_AVE = 0.5` (parte A).
 - [ ] Elegir `w` (parte B).
-- [ ] Cambiar `app.py` para usar `rechazo.puntaje_ave` y `se_parece_a` (parte B).
+- [x] Cambiar `app.py` para usar `rechazo.puntaje_ave` y `se_parece_a` (parte B) (1 dic 2026).
 - [ ] E4 con prueba (ESC-50 fold 5) y comparar con las clases no-ave de BirdNET (módulo 10).

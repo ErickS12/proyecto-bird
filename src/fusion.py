@@ -1,6 +1,6 @@
 """Módulo 06 · Fusión y rechazo "no es un ave".
 
-- Rechazo (va ANTES de la fusión): es_ave si la similitud máxima con la colección de aves llega al umbral.
+- Rechazo (va ANTES de la fusión): es_ave si `rechazo.puntaje_ave` (fracción de vecinos que son ave, con ESC-50 en el buscador) ≥ `rechazo.UMBRAL_AVE`.
 - Fusión: puntuación(especie) = w · votos_kNN + (1 − w) · prob_clasificador.
 - w (0 a 1, paso 0.1) y umbral se eligen en VALIDACIÓN, nunca en prueba.
 - votos: lo que regresa knn.votar (pd.Series, suma 1); probs: lo que regresa clasificador.clasificar (dict, suma 1).

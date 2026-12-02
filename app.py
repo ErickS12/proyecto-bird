@@ -4,20 +4,20 @@ import json
 import gradio as gr
 import pandas as pd
 
-from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rocchio, vista
+from src import clasificador, embeddings, fotos, fusion, knn, preproceso, rechazo, rocchio, vista
 
-# shortcut: provisional, elegir con validación (fusion.elegir_w / elegir_umbral) cuando haya datos reales
+# shortcut: provisional, elegir con validación (fusion.elegir_w) cuando haya datos reales
 W = 0.5
-UMBRAL = 0.5
 
-modelo_bn = X = tabla = preparar = metadatos = FOTOS = None
+modelo_bn = X = tabla = preparar = metadatos = FOTOS = XR = tabla_r = None
 
 
 def cargar():
-    """Carga modelo, colección, metadatos y fotos (una sola vez, antes de launch)."""
-    global modelo_bn, X, tabla, preparar, metadatos, FOTOS
+    """Carga modelo, colección, ruidos ESC-50 (colección), metadatos y fotos (una sola vez, antes de launch)."""
+    global modelo_bn, X, tabla, preparar, metadatos, FOTOS, XR, tabla_r
     modelo_bn = embeddings.cargar_birdnet()
     X, tabla, preparar = knn.cargar_coleccion("birdnet")
+    XR, tabla_r = rechazo.cargar_ruidos()
     metadatos = pd.read_csv(fotos.RAIZ / "datos" / "metadatos.csv").set_index("id_grabacion")
     FOTOS = fotos.cargar_fotos()
 
@@ -28,11 +28,12 @@ def _mostrar(Q, estado, nota=""):
     idx, cos = knn.buscar(Q, X)
     votos = knn.votar(tabla.especie.to_numpy()[idx], cos)
     probs = clasificador.clasificar(V)  # Rocchio solo ayuda al kNN; el clasificador no cambia
-    similitud_max = float(cos.max())  # pendiente acordar con A: máximo global vs promedio de máximos
-    r = fusion.resultado(votos, probs, W, similitud_max, UMBRAL)
-    if not r["es_ave"]:  # pendiente: "se parece a: perro" (necesita ESC-50 en el índice de A)
+    puntaje = rechazo.puntaje_ave(Q, X, XR)
+    r = fusion.resultado(votos, probs, W, puntaje, rechazo.UMBRAL_AVE)
+    if not r["es_ave"]:
+        parecido = rechazo.se_parece_a(Q, XR, tabla_r).replace("_", " ")
         return (vista.aviso("No parece un canto de ave",
-                            "No se parece lo suficiente a ninguna de las aves. Prueba grabar más cerca o con menos ruido.", FOTOS),
+                            f"Se parece a: {parecido}. Prueba grabar más cerca o con menos ruido.", FOTOS),
                 None, gr.Button(visible=False))
     puntos = fusion.fusionar(votos, probs, W)
     vistas = knn.grabaciones_parecidas(Q, X, tabla.id_grabacion).drop(estado["si"] + estado["no"], errors="ignore")

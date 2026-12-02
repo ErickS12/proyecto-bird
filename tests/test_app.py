@@ -35,6 +35,9 @@ class TestApp(unittest.TestCase):
                                       "fuente": ["xeno-canto", "xeno-canto"],
                                       "url": ["http://x/A", "http://x/B"],
                                       "archivo": ["datos/audio/A.mp3", "datos/audio/B.mp3"]}, index=["A", "B"])
+        # 5 ruidos "dog" en el eje z
+        app.XR = np.array([[0.0, 0.0, 1.0]] * 5)
+        app.tabla_r = pd.DataFrame({"categoria": ["dog"] * 5})
         app.preparar = lambda V: V
         app.FOTOS = {}
         self.raiz = Path(self.tmp.name)  # RAIZ falsa: sin datos/audio/A.mp3 cae al link
@@ -88,6 +91,7 @@ class TestApp(unittest.TestCase):
     def test_no_ave(self):
         html = self.analizar(4, [0.0, 0.0, 1.0])
         self.assertIn("No parece", html)
+        self.assertIn("Se parece a: dog", html)
         self.assertNotIn("Ana", html)
 
     def test_audio_corto(self):

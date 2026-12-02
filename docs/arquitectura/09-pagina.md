@@ -34,7 +34,7 @@ Une todo en una página: subes o grabas un canto y ves el resultado.
 - [ ] Grabar el video de respaldo.
 
 ## Estado actual
-`app.py` y `tests/test_app.py` listos (probados con datos falsos). Falta: W y UMBRAL reales (hoy 0.5, provisionales), "se parece a: perro" (ESC-50 en el índice de A), Hugging Face Spaces y el video.
+`app.py` y `tests/test_app.py` listos (probados con datos falsos). El rechazo ya usa ESC-50 (`rechazo.puntaje_ave`, `UMBRAL_AVE`) y muestra "Se parece a". Falta: W real (hoy 0.5, provisional), Hugging Face Spaces y el video.
 
 ---
 
