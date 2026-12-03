@@ -59,7 +59,7 @@ def analizar(ruta):
     try:
         senal = preproceso.cargar(ruta)
     except Exception:  # archivo dañado o formato que librosa/soundfile no abren
-        return _aviso("No se pudo leer el audio", "Prueba con otro archivo (mp3, wav, m4a u ogg).")
+        return _aviso("No se pudo leer el audio", "Prueba con otro archivo (mp3, wav u ogg).")
     vs = preproceso.ventanas_con_sonido(senal)
     if not vs:
         return _aviso("El audio es muy corto", "Debe durar al menos 3 s.")
