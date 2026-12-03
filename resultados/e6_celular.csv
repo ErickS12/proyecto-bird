@@ -1,0 +1,17 @@
+archivo,real,error,ventanas,puntaje_ave,es_ave,knn,clasificador,fusion,porcentaje,acierto
+carpintero_cheje/carpintero_1.wav,carpintero cheje,,8,0.875,True,carpintero cheje,carpintero cheje,carpintero cheje,86.78958928585052,True
+chachalaca_oriental/chachalaca_1.wav,chachalaca oriental,,7,0.8857142857142857,True,chachalaca oriental,chachalaca oriental,chachalaca oriental,92.60688478606087,True
+colibri_pico_ancho/colibri_1.wav,colibrí pico ancho,,10,0.42000000000000004,False,colibrí pico ancho,colibrí pico ancho,,,False
+gorrion_domestico/gorrion_1.wav,gorrión doméstico,,10,1.0,True,gorrión doméstico,gorrión doméstico,gorrión doméstico,99.20126259326933,True
+luis_bienteveo/luis_1.wav,luis bienteveo,,10,0.98,True,luis bienteveo,luis bienteveo,luis bienteveo,80.23492655754089,True
+momoto_cejiazul/momoto_1.wav,momoto cejiazul,,9,0.8888888888888888,True,momoto cejiazul,momoto cejiazul,momoto cejiazul,94.47942554950714,True
+mosquero_cardenal/mosquero_1.wav,mosquero cardenal,,10,1.0,True,mosquero cardenal,mosquero cardenal,mosquero cardenal,98.81656169891357,True
+no_ave/ruido_coche_1.wav,no_ave,,3,0.1333333333333333,False,paloma huilota,carpintero cheje,,,True
+no_ave/ruido_gente_1.wav,no_ave,,6,0.09999999999999998,False,paloma huilota,momoto cejiazul,,,True
+no_ave/ruido_lluvia_1.wav,no_ave,,10,0.33999999999999997,False,paloma huilota,paloma huilota,,,True
+no_ave/ruido_perro_1.wav,no_ave,,10,0.09999999999999998,False,paloma huilota,zanate mayor,,,True
+paloma_huilota/paloma_huilota_1.wav,paloma huilota,,5,0.6799999999999999,True,carpintero cheje,carpintero cheje,carpintero cheje,45.61112580299377,False
+pinzon_mexicano/pinzon_1.wav,pinzón mexicano,,10,0.92,True,pinzón mexicano,pinzón mexicano,pinzón mexicano,66.44225265979766,True
+tortola_coquita/tortola_1.wav,tórtola coquita,,10,0.92,True,urraca hermosa cara blanca,urraca hermosa cara blanca,urraca hermosa cara blanca,84.51982798576354,False
+urraca_hermosa_cara_blanca/urraca_1.wav,urraca hermosa cara blanca,,10,0.38,False,paloma huilota,urraca hermosa cara blanca,,,False
+zanate_mayor/zanate_1.wav,zanate mayor,,10,0.76,True,zanate mayor,zanate mayor,zanate mayor,85.32751815319061,True
